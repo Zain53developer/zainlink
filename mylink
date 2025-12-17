@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Location & Selfie Capture</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <h2>Verification</h2>
+  <p>Please allow location access and take a selfie to continue.</p>
+
+  <button onclick="getLocation()">Get Location</button>
+  <p id="location"></p>
+
+  <br>
+
+  <video id="video" width="300" autoplay></video><br>
+  <button onclick="takeSelfie()">Take Selfie</button><br><br>
+  <canvas id="canvas" width="300" height="225"></canvas>
+
+  <script>
+    // Get Location
+    function getLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          position => {
+            document.getElementById("location").innerText =
+              `Latitude: ${position.coords.latitude}, Longitude: ${position.coords.longitude}`;
+          },
+          error => alert("Location permission denied")
+        );
+      } else {
+        alert("Geolocation not supported");
+      }
+    }
+
+    // Access Camera
+    navigator.mediaDevices.getUserMedia({ video: true })
+      .then(stream => {
+        document.getElementById("video").srcObject = stream;
+      })
+      .catch(() => alert("Camera access denied"));
+
+    // Take Selfie
+    function takeSelfie() {
+      const canvas = document.getElementById("canvas");
+      const video = document.getElementById("video");
+      canvas.getContext("2d").drawImage(video, 0, 0, 300, 225);
+    }
+  </script>
+</body>
+</html>
